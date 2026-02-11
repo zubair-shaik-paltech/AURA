@@ -1,0 +1,75 @@
+{
+  "workflow_name": "ADD_PRODUCT_TO_CART",
+  "workflow_description": "Add a selected product to cart from Products page",
+  "app_name": "SauceDemo",
+  "start_page": "PRODUCTS_PAGE",
+  "pre_conditions": [
+    { "type": "BROWSER_SESSION_ACTIVE" },
+    { "type": "USER_LOGGED_IN" },
+    { "type": "PAGE_IS", "value": ["PRODUCTS_PAGE"] }
+  ],
+  "test_data_requirements": {
+    "product_name": "string"
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "kind": "ACTION",
+      "action": "SCROLL_TO_ELEMENT",
+      "target": "product_card",
+      "value": "<product_name>",
+      "description": "Identify product card based on product name"
+    },
+    {
+      "step_number": 2,
+      "kind": "ACTION",
+      "action": "CLICK",
+      "target": "add_to_cart_button",
+      "description": "Click on Add to Cart button of selected product"
+    },
+    {
+      "step_number": 3,
+      "kind": "REMEMBER",
+      "store_as": "product_name",
+      "value": "ABC",
+      "description": "Add to Cart button should change to Remove"
+    },
+    {
+      "step_number": 4,
+      "kind": "REMEMBER",
+      "store_as": "product_name",
+      "value_from": "text::products_title",
+      "description": "Add to Cart button should change to Remove"
+    },
+    {
+      "step_number": 5,
+      "kind": "REMEMBER",
+      "store_as": "product_title",
+      "value_from": "data-test::products_title",
+      "description": "Add to Cart button should change to Remove"
+    }
+  ],
+  "outcomes": [
+  ],
+  "failure_handling": {
+    "on_product_not_found": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_element_not_found": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_timeout": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_unexpected_error": "CAPTURE_SCREENSHOT_AND_FAIL"
+  },
+  "post_conditions": {
+    "on_success": [
+      "Selected product is added to cart",
+      "Remove button is displayed for that product",
+      "Cart badge is visible with updated count",
+      "User remains on Products page",
+      "Session is active"
+    ],
+    "on_failure": [
+      "Product is not added to cart",
+      "Add to Cart button remains unchanged",
+      "Cart badge is not updated",
+      "Error is logged"
+    ]
+  }
+}

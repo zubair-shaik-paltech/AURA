@@ -1,0 +1,95 @@
+{
+  "workflow_name": "USER_LOGIN",
+  "workflow_description": "Complete login process for registered user in SauceDemo application",
+  "app_name": "SauceDemo",
+  "start_page": "LOGIN_PAGE",
+  "pre_conditions": [
+    { "type": "BROWSER_SESSION_ACTIVE" }
+  ],
+  "test_data_requirements": {
+    "username": "string",
+    "password": "string"
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "kind": "ACTION",
+      "action": "OPEN_URL",
+      "value": "https://www.saucedemo.com/",
+      "description": "Navigate to SauceDemo application"
+    },
+    {
+      "step_number": 2,
+      "kind": "ACTION",
+      "action": "TYPE",
+      "target": "username_input",
+      "value": "<username>",
+      "description": "Enter username in username field"
+    },
+    {
+      "step_number": 3,
+      "kind": "ACTION",
+      "action": "TYPE",
+      "target": "password_input",
+      "value": "<password>",
+      "description": "Enter password in password field",
+      "expected_page": "LOGIN_PAGE"
+    },
+    {
+      "step_number": 4,
+      "kind": "ACTION",
+      "action": "CLICK",
+      "target": "login_button",
+      "description": "Click on Login button"
+    },
+    {
+      "step_number": 5,
+      "kind": "VALIDATION",
+      "action": "HAS_TEXT",
+      "target": "error_message",
+      "value": ["<error_message>"],
+      "execute_if": {
+        "type": "HAS_ELEMENT",
+        "target": "error_message"
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "case": "VALID_LOGIN",
+      "conditions": [
+        {
+          "type": "PAGE_IS",
+          "value": ["PRODUCTS_PAGE"]
+        }
+      ],
+      "workflow_status": "PASS"
+    },
+    {
+      "case": "INVALID_LOGIN",
+      "conditions": [
+        {
+          "type": "PAGE_IS",
+          "value": ["LOGIN_PAGE"]
+        }
+      ],
+      "workflow_status": "FAIL_AUTHENTICATION"
+    }
+  ],
+  "failure_handling": {
+    "on_element_not_found": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_timeout": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_unexpected_error": "CAPTURE_SCREENSHOT_AND_FAIL"
+  },
+  "post_conditions": {
+    "on_success": [
+      "User is authenticated",
+      "User is on Products page",
+      "Session is active"
+    ],
+    "on_failure": [
+      "User remains on Login page",
+      "Error message is displayed"
+    ]
+  }
+}

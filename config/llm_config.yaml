@@ -1,0 +1,41 @@
+llm:
+  provider: "openai"      # openai | azure | local (future)
+  model: "gpt-4.1-mini"
+  temperature: 0.2
+  max_tokens: 1500
+  timeout_seconds: 30
+
+api_keys:
+  openai_api_key: "${OPENAI_API_KEY}"
+  azure_api_key: ""
+  azure_endpoint: ""
+
+usage:
+  enable_test_case_generation: true
+  enable_instruction_generation: true
+  enable_locator_resolution: true
+  enable_rag: true
+
+instruction_generation:
+  style: "deterministic"   # deterministic | creative
+  include_context: true
+  include_page_structure: true
+
+locator_resolution:
+  strategy: "dom_ai"       # dom_ai | optical | static
+  fallback_to_static: true
+  confidence_threshold: 0.75
+
+rag:
+  vector_store: "faiss"    # faiss | chroma | pinecone
+  embedding_model: "text-embedding-3-small"
+  top_k: 3
+
+rate_limits:
+  max_requests_per_minute: 60
+  retry_on_rate_limit: true
+  retry_delay_seconds: 5
+
+logging:
+  log_llm_requests: false
+  log_llm_responses: false

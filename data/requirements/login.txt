@@ -1,0 +1,22 @@
+this is a sauce demo application which has multiple pages starting from login page "https://www.saucedemo.com/"
+
+for login in to the application user should be on login field and should supply correct username and password and press on login button.
+when login button is pressed
+if username is empty user is given an error message saying "Username is required"
+if password is empty user is given as error message saying "Password is required"
+if credentials are invalid then a error message as "Username and password do not match any user in this service"
+
+once user login user will be navigated to products page "https://www.saucedemo.com/inventory.html"
+
+in products page user can see a title as products and multiple product cards 
+each product card have image, title, discription and price written along with add to card button
+when user click on add to card button that button is changed into remove button
+the product is added to cart.
+
+There is a cart button on the top right side of products page
+when user clicks on cart button user is navigated to your cart page "https://www.saucedemo.com/cart.html"
+where user can see added products
+
+there is a humberger menu on the top left corner of the products page
+when user clicks on humberger menu a side panel is opened
+side panel has options All items, About, Logout, Reset app state

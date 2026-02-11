@@ -1,0 +1,61 @@
+{
+  "page_name": "LOGIN_PAGE",
+  "page_description": "SauceDemo application login page",
+  "page_url": "https://www.saucedemo.com/",
+  "page_identity_rules": {
+    "all_must_be_true": [
+      {
+        "type": "TEXT_PRESENT",
+        "value": "Swag Labs",
+        "description": "Page title Swag Labs should be visible"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "username_input"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "password_input"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "login_button"
+      }
+    ]
+  },
+  "elements": {
+    "username_input": {
+      "type": "input",
+      "label": "Username",
+      "placeholder": "Username",
+      "locator": ["id=user-name", "//input[name='user-name']"],
+      "mandatory": true
+    },
+    "password_input": {
+      "type": "input",
+      "label": "Password",
+      "placeholder": "Password",
+      "locator": ["id=password", "//input[name='password']"],
+      "mandatory": true
+    },
+    "login_button": {
+      "type": "button",
+      "label": "Login",
+      "text": "Login",
+      "locator": ["id=login-button", "//input[type='submit']"],
+      "mandatory": true
+    },
+    "error_message": {
+      "type": "text",
+      "label": "Error Message",
+      "locator": ["class=error-message-container", "h3[data-test='error']"],
+      "mandatory": false
+    }
+  },
+  "page_type": "ENTRY",
+  "next_possible_pages": ["PRODUCTS_PAGE"],
+  "failure_behavior": {
+    "on_missing_mandatory_element": "STOP_AND_REPORT",
+    "on_timeout": "STOP_AND_REPORT"
+  }
+}

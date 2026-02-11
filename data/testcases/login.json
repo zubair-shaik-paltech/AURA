@@ -1,0 +1,23 @@
+{
+    "ID001": {
+        "tags":["@Run"],
+        "test_title":"User logs in with valid credentials",
+        "test_steps":["user login the application"],
+        "test_data":{
+            "username" : "standard_user",
+            "password" : "secret_sauce"
+        },
+        "outcome":"VALID_LOGIN"
+    },
+
+    "ID002": {
+        "tags":["@Run"],
+        "test_title":"User logs in with valid credentials",
+        "test_steps":["user login with invalid application"],
+        "test_data":{
+            "username" : "standard_name",
+            "password" : "adddd"
+        },
+        "outcome":"VALID_LOGIN"
+    }
+}

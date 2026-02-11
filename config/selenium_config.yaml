@@ -1,0 +1,46 @@
+browser:
+  name: "chrome"          # chrome | firefox | edge
+  headless: false
+  incognito: true
+  window_size:
+    width: 1280
+    height: 800
+
+driver:
+  implicit_wait: 5
+  page_load_timeout: 20
+  script_timeout: 30
+
+chrome_options:
+  disable_notifications: true
+  disable_infobars: true
+  start_maximized: true
+  args:
+    - "--disable-gpu"
+    - "--no-sandbox"
+    - "--disable-dev-shm-usage"
+
+firefox_options:
+  start_maximized: true
+
+edge_options:
+  start_maximized: true
+
+execution:
+  screenshot_on_failure: true
+  screenshot_on_each_step: false
+  reset_output_folder: true
+  highlight_element: true
+  slow_motion:
+    enable: false
+    delay_ms: 300
+
+wait_strategy:
+  default_wait_type: "explicit"    # implicit | explicit | fluent
+  fluent_wait:
+    timeout: 20
+    polling_interval: 500
+
+grid:
+  use_grid: false
+  grid_url: "http://localhost:4444/wd/hub"

@@ -1,0 +1,54 @@
+app:
+  name: "Autonomous AI Test Platform"
+  environment: "local"   # local | dev | qa | prod
+
+paths: # configurable paths
+  requirements_dir: "data/requirements"
+  pages_dir: "data/pages"
+  workflows_dir: "data/workflows"
+  preconditions_dir: "data/preconditions/users_preconditions.json"
+  vector_stores_dir: "data/vector_store"
+  test_cases_dir: "data/testcases"
+  outputs_dirs: "output/"
+  reports_dir: "output/reports"
+  logs_dir: "output/logs"
+  screenshots_dir: "output/screenshots"
+
+execution:
+  testcontext: "per_test"  # "per_test" | "per_run"
+  browser_mode: "per_test" # "per_test" | "per_run"
+  run_mode: "sequential"   # sequential | parallel (future)
+  stop_on_failure: true
+  max_retry_per_step: 1
+  retry_on_failure: true
+
+test_selection:
+  mode: ""          # by_file | by_tag | by_id
+  files: []
+  tags: []
+  ids: []
+
+timeouts:
+  page_load_timeout: 20
+  element_wait_timeout: 10
+  step_execution_timeout: 30
+
+state_management:
+  track_current_page: true
+  track_completed_steps: true
+  track_failures: true
+
+cache:
+  enable_instruction_cache: true
+  enable_locator_cache: true
+  instruction_cache_path: "output/cache/instructions"
+  locator_cache_path: "output/cache/locators"
+
+logging:
+  level: "INFO"            # DEBUG | INFO | WARN | ERROR
+  log_to_file: true
+  log_file_path: "output/logs/execution.log"
+
+dependencies:
+  auto_resolve_preconditions: true
+  max_dependency_depth: 3

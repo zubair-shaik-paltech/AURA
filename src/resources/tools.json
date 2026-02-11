@@ -1,0 +1,154 @@
+{
+    "categories": [
+    "browser",
+    "navigation",
+    "interaction",
+    "scroll_and_mouse",
+    "form_and_input",
+    "state_and_retrieval",
+    "waits",
+    "alerts",
+    "application_state",
+    "element_existence",
+    "element_visibility_state",
+    "element_text_assertion",
+    "page_text_assertion",
+    "element_value_and_attribute_assertion",
+    "element_selection_and_state_assertion",
+    "element_count_assertion",
+    "page_and_url_assertion",
+    "remember"
+    ],
+
+    "browser": {
+    "BROWSER_SESSION_ACTIVE": "Checks whether a browser session is currently active and usable.",
+    "MAXIMIZE_WINDOW": "Maximizes the browser window.",
+    "SET_WINDOW_SIZE": "Sets the browser window to the specified width and height.",
+    "CLOSE_BROWSER": "Closes the current browser window.",
+    "QUIT_BROWSER": "Terminates the entire browser session."
+    },
+
+    "navigation": {
+    "OPEN_URL": "Navigates the browser to the specified URL.",
+    "REFRESH_PAGE": "Refreshes the currently loaded page.",
+    "GO_BACK": "Navigates one step back in the browser history.",
+    "GO_FORWARD": "Navigates one step forward in the browser history.",
+    "SWITCH_TO_TAB": "Switches the browser context to another tab.",
+    "SWITCH_TO_FRAME": "Switches the browser context into the specified iframe.",
+    "SWITCH_TO_DEFAULT_CONTENT": "Switches the browser context back to the main document."
+    },
+
+    "interaction": {
+    "CLICK": "Clicks on the specified element.",
+    "DOUBLE_CLICK": "Performs a double-click action on the specified element.",
+    "RIGHT_CLICK": "Performs a right-click (context click) on the specified element.",
+    "HOVER": "Moves the mouse over the specified element.",
+    "FOCUS": "Sets focus on the specified element.",
+    "BLUR": "Removes focus from the specified element.",
+    "JS_CLICK": "Clicks on the specified element using JavaScript.",
+    "DRAG_AND_DROP": "Drags the source element and drops it onto the destination element."
+    },
+
+    "scroll_and_mouse": {
+    "SCROLL_TO_ELEMENT": "Scrolls the page until the specified element is visible.",
+    "SCROLL_BY": "Scrolls the page by the specified pixel offset.",
+    "SCROLL_ELEMENT_BY": "Scrolls inside the specified element by a given number of pixels.",
+    "SCROLL_UP": "Scrolls the page upward by a predefined amount.",
+    "SCROLL_DOWN": "Scrolls the page downward by a predefined amount.",
+    "SCROLL_UNTIL_ELEMENT_FOUND": "Scrolls the page until the specified element is found."
+    },
+
+    "form_and_input": {
+    "TYPE": "Types the specified text into the input field.",
+    "CLEAR_TEXT": "Clears the text from the input field.",
+    "SUBMIT": "Submits the form associated with the specified element.",
+    "PRESS_KEY": "Sends the specified keyboard key to the currently focused element.",
+    "CHECK_CHECKBOX": "Checks the specified checkbox if it is not already checked.",
+    "UPLOAD_FILE": "Uploads a file by sending the file path to the file input element.",
+    "SELECT_DROPDOWN_BY_TEXT": "Selects a dropdown option by visible text.",
+    "SELECT_DROPDOWN_BY_INDEX": "Selects a dropdown option by index.",
+    "SELECT_DROPDOWN_BY_VALUE": "Selects a dropdown option by value attribute.",
+    "SELECT_DROPDOWN": "Selects a dropdown option using index, value, or visible text automatically."
+    },
+
+    "state_and_retrieval": {
+    "GET_TEXT": "Returns the text of the locator.",
+    "GET_VALUE": "Returns the attribute value of the locator."
+    },
+
+    "element_existence": {
+    "HAS_ELEMENT": "Asserts that the specified element exists in the DOM.",
+    "HAS_NO_ELEMENT": "Asserts that the specified element does not exist in the DOM.",
+    "IS_PRESENT": "Asserts that the specified element exists in the DOM.",
+    "IS_NOT_PRESENT": "Asserts that the specified element does not exist in the DOM."
+    },
+
+    "element_visibility_state": {
+    "IS_VISIBLE": "Asserts that the specified element is visible on the page.",
+    "IS_NOT_VISIBLE": "Asserts that the specified element is not visible on the page.",
+    "IS_ENABLED": "Asserts that the specified element is enabled.",
+    "IS_DISABLED": "Asserts that the specified element is disabled."
+    },
+
+    "element_text_assertion": {
+    "HAS_TEXT": "Asserts that the specified element contains any non-empty text.",
+    "HAS_NO_TEXT": "Asserts that the specified element contains no text.",
+    "TEXT_EQUALS": "Asserts that the specified element text exactly matches the expected value.",
+    "TEXT_NOT_EQUALS": "Asserts that the specified element text does not match the expected value.",
+    "TEXT_CONTAINS": "Asserts that the specified element text contains the expected value.",
+    "TEXT_NOT_CONTAINS": "Asserts that the specified element text does not contain the expected value."
+    },
+
+    "page_text_assertion": {
+    "TEXT_PRESENT": "Asserts that the specified text is present anywhere in the page DOM.",
+    "TEXT_NOT_PRESENT": "Asserts that the specified text is not present anywhere in the page DOM."
+    },
+
+    "element_value_and_attribute_assertion": {
+    "VALUE_EQUALS": "Asserts that the input element value equals the expected value.",
+    "VALUE_NOT_EQUALS": "Asserts that the input element value does not equal the expected value.",
+    "ATTRIBUTE_EQUALS": "Asserts that the specified attribute of the element equals the expected value.",
+    "ATTRIBUTE_NOT_EQUALS": "Asserts that the specified attribute of the element does not equal the expected value."
+    },
+
+    "element_selection_and_state_assertion": {
+    "IS_SELECTED": "Asserts that the specified element is selected.",
+    "IS_NOT_SELECTED": "Asserts that the specified element is not selected."
+    },
+
+    "element_count_assertion": {
+    "ELEMENT_COUNT_EQUALS": "Asserts that the number of matching elements equals the expected count.",
+    "ELEMENT_COUNT_NOT_EQUALS": "Asserts that the number of matching elements does not equal the expected count.",
+    "ELEMENT_COUNT_GREATER_THAN": "Asserts that the number of matching elements is greater than the expected count.",
+    "ELEMENT_COUNT_LESSER_THAN": "Asserts that the number of matching elements is less than the expected count."
+    },
+
+    "page_and_url_assertion": {
+    "URL_CONTAINS": "Asserts that the current URL contains the expected value.",
+    "URL_NOT_CONTAINS": "Asserts that the current URL does not contain the expected value.",
+    "PAGE_TITLE_CONTAINS": "Asserts that the page title contains the expected value.",
+    "PAGE_TITLE_NOT_CONTAINS": "Asserts that the page title does not contain the expected value.",
+    "PAGE_IS": "Asserts that the given page is same as current page.",
+    "PAGE_IS_NOT": "Asserts that the given page is not same as current page."
+    },
+
+
+    "waits": {
+    "WAIT": "Pauses execution for the specified duration.",
+    "WAIT_UNTIL_ELEMENT_DISPLAYED": "Waits until the specified element becomes visible.",
+    "WAIT_UNTIL_ELEMENT_DISAPPEARED": "Waits until the specified element disappears from the page.",
+    "WAIT_FOR_ELEMENT_VISIBLE": "Waits until the specified element is visible on the page.",
+    "WAIT_FOR_ELEMENT_CLICKABLE": "Waits until the specified element becomes clickable.",
+    "WAIT_FOR_TEXT_PRESENT": "Waits until the specified text appears in the page DOM."
+    },
+
+    "alerts": {
+    "ACCEPT_ALERT": "Accepts the currently displayed browser alert.",
+    "DISMISS_ALERT": "Dismisses the currently displayed browser alert.",
+    "ALERT_TEXT_CONTAINS": "Asserts that the alert text contains the expected value."
+    },
+
+    "application_state": {
+    "APP_ACCESSIBLE": "Checks whether the application is accessible."
+    }
+}

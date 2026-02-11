@@ -1,0 +1,12 @@
+{
+    "ID003": {
+        "tags":["@Run"],
+        "test_title":"user add product to cart",
+        "test_steps":["user login to application",
+            "user adds a product to cart"],
+        "test_data":{
+            "username" : "standard_user",
+            "password" : "secret_sauce"
+        }
+    }
+}

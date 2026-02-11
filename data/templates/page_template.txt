@@ -1,0 +1,37 @@
+{
+  "page_name": "...",              // page name is in UPPER_SNAKE_CASE (eg: LOGIN_PAGE)
+  "page_description": "...",       // mandatory short description
+  "page_url": "...",               // only if given in requirement doc
+  "page_identity_rules": {
+    "all_must_be_true": [           // can be multiple
+      {
+        "type": "...",              // can be either TEXT_PRESENT or HAS_ELEMENT only
+        "value": "...",             // value for TEXT_PRESENT or element_name for HAS_ELEMENT
+        "description": "...",
+        "mandatory": true/false
+      }
+    ]
+  },
+  "elements": {  // can be multiple elements
+    "element_name": {
+      "type": "...",                  // type of element either input, div, button, text etc
+      "label": "...",                 // optional
+      "placeholder": "...",           // optional
+      "text": "..."                   // optional
+      "value": "...",                 // optional
+      "description"" "...",           // mandatory
+      "attribute": "...",             // optional
+      "locator": ["..."]              // keep this list empty
+      "locator_data": {
+        "placeholder" : "value"       // optional data to be replaced in locator placeholder
+      }
+      "mandatory": true/false
+    }
+  },
+  "page_type": "ENTRY / EXIT / MAIN",
+  "next_possible_pages": ["..."],
+  "failure_behavior": {
+    "on_missing_mandatory_element": "STOP_AND_REPORT",
+    "on_timeout": "STOP_AND_REPORT"
+  }
+}

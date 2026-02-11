@@ -1,0 +1,133 @@
+{
+  "page_name": "PRODUCTS_PAGE",
+  "page_description": "Products listing page (Home page after login) in SauceDemo application",
+  "page_url": "https://www.saucedemo.com/inventory.html",
+  "page_type": "MAIN",
+  "page_identity_rules": {
+    "all_must_be_true": [
+      {
+        "type": "TEXT_PRESENT",
+        "value": "Products",
+        "description": "Products title should be visible"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "hamburger_menu_button"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "cart_icon"
+      },
+      {
+        "type": "HAS_ELEMENT",
+        "value": "product_list_container"
+      }
+    ]
+  },
+  "elements": {
+    "hamburger_menu_button": {
+      "type": "button",
+      "label": "Menu",
+      "description": "Hamburger menu button on top left",
+      "locator": ["id=react-burger-menu-btn"],
+      "mandatory": true
+    },
+    "side_menu_panel": {
+      "type": "panel",
+      "label": "Side Menu",
+      "description": "Left side menu panel",
+      "locator": ["class=bm-item-list"],
+      "mandatory": false
+    },
+    "menu_all_items": {
+      "type": "link",
+      "label": "All Items",
+      "text": "All Items",
+      "locator": ["id=inventory_sidebar_link"],
+      "mandatory": false
+    },
+    "menu_about": {
+      "type": "link",
+      "label": "About",
+      "text": "About",
+      "locator": ["id=about_sidebar_link"],
+      "mandatory": false
+    },
+    "menu_logout": {
+      "type": "link",
+      "label": "Logout",
+      "text": "Logout",
+      "locator": ["id=logout_sidebar_link"],
+      "mandatory": false
+    },
+    "menu_reset_app_state": {
+      "type": "link",
+      "label": "Reset App State",
+      "text": "Reset App State",
+      "locator": ["id=reset_sidebar_link"],
+      "mandatory": false
+    },
+    "menu_close_button": {
+      "type": "button",
+      "label": "Close Menu",
+      "description": "X button to close side menu",
+      "locator": ["id=react-burger-cross-btn"],
+      "mandatory": false
+    },
+    "cart_icon": {
+      "type": "icon",
+      "label": "Cart",
+      "description": "Shopping cart icon on top right",
+      "locator": ["class=shopping_cart_link"],
+      "mandatory": true
+    },
+    "products_title": {
+      "type": "text",
+      "label": "Products Title",
+      "text": "Products",
+      "locator": ["class=title"],
+      "mandatory": true
+    },
+    "filter_dropdown": {
+      "type": "dropdown",
+      "label": "Product Filter",
+      "description": "Dropdown to filter products",
+      "locator": ["class=product_sort_container"],
+      "mandatory": true
+    },
+    "product_list_container": {
+      "type": "container",
+      "label": "Product List",
+      "description": "Container holding all product cards",
+      "locator": ["class=inventory_list"],
+      "mandatory": true
+    },
+    "product_card": {
+      "type": "card",
+      "label": "Product Card",
+      "description": "Individual product card",
+      "locator": ["class=inventory_item"],
+      "mandatory": true
+    },
+    "product_image": {
+      "type": "image",
+      "label": "Product Image",
+      "description": "Image of the product",
+      "locator": ["class=inventory_item_img"],
+      "mandatory": true
+    },
+    "add_to_cart_button": {
+      "type": "button",
+      "description": "add to card button",
+      "locator": ["name=add-to-cart-sauce-labs-bike-light"]
+    }
+  },
+  "next_possible_pages": [
+    "CART_PAGE",
+    "PRODUCT_DETAILS_PAGE"
+  ],
+  "failure_behavior": {
+    "on_missing_mandatory_element": "STOP_AND_REPORT",
+    "on_timeout": "STOP_AND_REPORT"
+  }
+}

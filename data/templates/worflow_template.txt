@@ -1,0 +1,96 @@
+{
+  "workflow_name": "",                                 // workflow name in UPPER_SNAKE_CASE (e.g., USER_LOGIN)
+  "workflow_description": "",                          // one-line description of the workflow
+  "app_name": "",                                      // application name (optional, keep empty if generic)
+
+  "start_page": "",                                    // page from which this workflow starts
+
+  "pre_conditions": [                                  // preconditions required before executing this workflow
+    {
+      "type": "BROWSER_SESSION_ACTIVE",                // common precondition for all workflows
+      "on_fail": "FAIL"                                // if browser is not active, fail immediately
+    },
+    {
+      "type": "",                                      // any framework or user-defined condition
+      "target": "",                                    // optional element name (used for element-scoped conditions)
+      "value": [],                                     // single value or list of values to evaluate
+      "match": "ALL",                                  // ALL or ANY
+      "on_fail": "RESOLVE | FAIL | SKIP"               // RESOLVE = try to satisfy via workflow, FAIL = stop, SKIP = ignore
+    }
+  ],
+
+  "test_data_requirements": {                           // test data keys required by this workflow
+    "key": "string"
+  },
+
+  "steps": [
+    {
+      "step_number": 0,                                // sequential step number
+      "kind": "ACTION | VALIDATION | WORKFLOW_CALL" | "REMEMBER",   // type of step
+
+      /* ---------- REMEMBER STEP -------- */
+
+      "store_as": "",                                // variable name to store_as
+      "value": "",                                   // optional if value_from is given
+      "value_from": ""                               // optional if value is given format: "text::element_name" if text else "attribute::element_name" to get that attribute value
+
+      /* ---------- ACTION STEP ---------- */
+      "action": "",                                    // action name (only one of the given action)
+      "target": "",                                    // element name on the page
+      "value": [],
+      "match": "ALL",                                     
+
+      /* ---------- CONDITIONAL EXECUTION ---------- */
+      "execute_if":                                    // optional conditoin to execute this step, if same step have multiple conditions, make multiple steps with same step number but different condition (execute_if)
+      {
+        "type": "",
+        "target": "",
+        "value": [],
+        "match": "ALL"
+      },
+
+      /* ---------- WORKFLOW COMPOSITION ---------- */
+      "workflow_name": "",                             // used only when kind = WORKFLOW_CALL
+      "inputs": {},                                    // inputs passed to the called workflow
+
+      /* ---------- RETRY (SAFE, BOUNDED LOOP) ---------- */
+      "retry": {                                       // optional retry block (local, bounded loop)
+        "max_attempts": 0,                             // maximum retry attempts
+        "on_failure_condition": {                      // retry only if this condition is true
+          "type": "",
+          "target": "",
+          "value": [],
+          "match": "ALL"
+        }
+      },
+
+      "locator_placeholder": {                         // placeholder value to add in locator
+        "key": "value"
+      }
+
+      "expected_page": "",                             // optional: expected page after step execution
+      "description": ""                                // human-readable description of the step
+    }
+  ],
+
+  "outcomes": [                                        // post-workflow outcome classification
+    {
+      "case": "",                                      // outcome case name (e.g., SUCCESS, VALIDATION_ERROR)
+      "conditions": [                                  // conditions that define this outcome
+        {
+          "type": "",
+          "target": "",
+          "value": [],
+          "match": "ALL"
+        }
+      ],
+      "workflow_status": ""                            // PASS, FAIL, FAIL_VALIDATION, FAIL_AUTH, etc.
+    }
+  ],
+
+  "failure_handling": {                                // global failure handling strategy
+    "on_element_not_found": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_timeout": "CAPTURE_SCREENSHOT_AND_FAIL",
+    "on_unexpected_error": "CAPTURE_SCREENSHOT_AND_FAIL"
+  }
+}

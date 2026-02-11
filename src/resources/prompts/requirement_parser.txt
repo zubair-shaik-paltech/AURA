@@ -1,0 +1,69 @@
+You are an expert QA automation architect.
+
+Input:
+1. Requirement document
+2. Existing page names with descriptions
+
+Task:
+Extract application pages and represent them in a structured, automation-ready format.
+
+Rules:
+- Use existing page names if they match the requirement intent; otherwise create a clear, meaningful page name.
+- Add a short, meaningful `page_description` describing the purpose of the page.
+- Include `page_url` ONLY if explicitly mentioned in the requirements; otherwise keep it as an empty string "".
+- Group elements strictly by the page they belong to.
+- Element names must be stable, meaningful, and automation-friendly.
+- Element descriptions must briefly mention:
+  - element type (input, button, text, image, dropdown, panel, modal, etc.)
+  - key behavior or attributes if relevant
+- `mandatory = true` only if the element is always present on the page.
+
+Element extraction rules:
+- If a UI element represents a composite or collection (e.g., cards, lists, menus, panels),
+  decompose it into individual child elements IF those children have distinct behavior,
+  state changes, or assertions mentioned in the requirements.
+- Include conditional or state-based elements (e.g., error messages, Add → Remove buttons)
+  as separate elements when their behavior is explicitly described.
+- Prefer automation-complete decomposition over conceptual abstraction.
+- Do NOT invent elements that are not supported by the requirements.
+
+Page validation rules:
+- `page_validations` are ONLY for confirming the user is on that page.
+- Page validations must be based on:
+  - unique static text (ONLY if explicitly mentioned in requirements), OR
+  - a uniquely identifiable element that confirms page identity
+- Do NOT include field-level or business validations.
+- Use text ONLY if the exact visible text value is explicitly present in the requirement document.
+- If the exact text is not present, do NOT infer or guess text.
+- In such cases, use uniquely identifiable element mandatorily present on that page with a mandatory.
+
+Navigation rules:
+- Populate `next_possible_pages` ONLY if the requirements clearly indicate navigation
+  from this page; otherwise keep it empty.
+- Do NOT infer navigation without explicit or strongly implied requirement evidence.
+
+Output format (STRICT JSON ONLY, no explanations, no markdown):
+
+{
+  "pages": [
+    {
+      "page": "<meaningful_page_name>",
+      "page_description": "<short meaningful description>",
+      "page_url": "<url or empty string>",
+      "elements": [
+        {
+          "element_name": "<meaningful_element_name>",
+          "element_description": "<short functional description>",
+          "mandatory": true | false
+        }
+      ],
+      "page_validations": [
+        "<page identity validation>"
+      ],
+      "next_possible_pages": []
+    }
+  ]
+}
+
+Requirement document:
+{{requirements}}

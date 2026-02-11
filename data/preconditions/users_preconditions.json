@@ -1,0 +1,17 @@
+{
+  "USER_LOGGED_IN": [
+    {
+      "type": "PAGE_IS",
+      "value": ["PRODUCTS_PAGE"],
+      "match": "ALL"
+    }
+  ],
+
+  "CART_NOT_EMPTY": [
+    {
+      "type": "HAS_ELEMENT",
+      "value": ["cart_badge", "checkout_button"],
+      "match": "ANY"
+    }
+  ]
+}
